@@ -44,10 +44,13 @@ if (escena && !reducir && document.documentElement.classList.contains('mov')) {
       const tamOrigen = parseFloat(getComputedStyle(clave).fontSize);
       const tamDestino = parseFloat(getComputedStyle(destino).fontSize);
       const alto = d.height;
+      const texto = destino.querySelector<HTMLElement>('.ruta__texto');
+      const anchoDisponible = (texto ?? destino).getBoundingClientRect().width;
+      const escala = Math.min(tamDestino / tamOrigen, anchoDisponible / clave.offsetWidth);
       return {
         x: d.left - base.left - clave.offsetLeft,
         y: d.top - base.top + alto / 2 - tamDestino * 0.6 - clave.offsetTop,
-        scale: tamDestino / tamOrigen,
+        scale: escala,
       };
     };
 

@@ -389,7 +389,7 @@ const googleReviews = 'https://share.google/dZ5EOrE4EKI2az14z';
     position: relative;
     z-index: 1;
     display: grid;
-    grid-template-columns: 7fr 5fr;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
     gap: var(--e-xl) clamp(32px, 5vw, 80px);
     align-items: center;
     padding-block: clamp(40px, 7vw, 96px);
@@ -491,6 +491,14 @@ const googleReviews = 'https://share.google/dZ5EOrE4EKI2az14z';
   }
   .rutas a:hover::after, .rutas a:focus-visible::after { transform: scaleX(1); }
   .ruta__texto { flex: 1; }
+  @media (min-width: 1000px) {
+    .rutas { container-type: inline-size; }
+    .rutas a { font-size: clamp(1.05rem, calc(100cqw / 22), 2.25rem); }
+    .ruta__texto { white-space: nowrap; }
+  }
+  @media (min-width: 1201px) {
+    .rutas a { font-size: clamp(1.05rem, calc((100cqw - 8rem) / 22), 2.25rem); }
+  }
   .ruta__destino { flex: none; font-size: 0.9rem; font-weight: 600; letter-spacing: 0; color: var(--e-suave); transition: color 0.2s ease; }
   .rutas a:hover .ruta__destino, .rutas a:focus-visible .ruta__destino { color: var(--acento); }
   @media (max-width: 1200px) {
