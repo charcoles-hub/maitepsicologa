@@ -198,5 +198,7 @@ const c = {
     .espacio__fotos :global(.retrato:nth-child(4) .retrato__marco) { aspect-ratio: 4 / 3; }
     .espacio__fotos :global(.retrato:nth-child(5) .retrato__marco) { aspect-ratio: 1; }
     .perfil :global(.retrato) { max-width: 300px; }
+    /* En móvil, Martina también lleva la foto primero y luego el texto (igual que Maite y María). */
+    .perfil__rejilla--invertida > :global(.retrato) { order: -1; }
   }
 </style>
